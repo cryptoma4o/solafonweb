@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    { "source": "/tge-2026", "destination": "/", "statusCode": 302 },
+    { "source": "/documentation", "destination": "https://docs.solafon.com/", "statusCode": 302 },
+    { "source": "/get-started", "destination": "https://docs.solafon.com/", "statusCode": 302 }
+  ],
+  "rewrites": [
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

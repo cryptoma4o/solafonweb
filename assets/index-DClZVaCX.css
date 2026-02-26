@@ -1,0 +1,30 @@
+:root{--size-200: 12.5rem;--size-120: 7.5rem;--size-100: 6.25rem;--size-56: 3.5rem;--size-48: 3rem;--size-45: 2.8125rem;--size-32: 2rem;--size-30: 1.875rem;--size-24: 1.5rem;--size-20: 1.25rem;--size-18: 1.125rem;--size-16: 1rem;--size-15: .9375rem;--size-10: .625rem;--size-8: .5rem;--size-5: .3125rem;--color-on-surface-primary: #FFFFFF;--color-on-surface-secondary: #FFFFFF14;--color-on-surface-tertiary: #0A0A0A;--color-on-surface-quaternary: #FFFFFF24;--color-surface-primary: #000000;--color-surface-secondary: #1B1B1B;--color-surface-tertiary: #FFFFFFE5;--color-surface-quaternary: #E7EAFF12;--color-surface-quinary: #E7EAFF1A;--color-text-primary: #FFFFFF99;--color-text-accent: #FFFFFF;--color-text-faded: #000000;--color-text-dark: #272727;--color-text-gradient-start: #F2FFFD;--color-text-gradient-center: #1CF69D;--color-text-gradient-end: #954AFC}@font-face{font-family:RFDewi;src:url(/assets/RFDewi-Regular-DMrs5qGy.ttf) format("truetype")}@font-face{font-family:TTInterfaces;src:url(/assets/TTInterfaces-Regular-D5w_Qv1z.ttf) format("truetype")}:root{font-family:RFDewi,sans-serif}html{background-color:var(--color-surface-primary);color:var(--color-text-primary);zoom:.80}html,body{min-height:100vh}body{margin:0}@media(max-width:600px){:root{font-size:13px}}#root{min-height:100vh}
+
+/* === Solafon CSS Polish === */
+
+/* 1. Typography smoothing */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+
+/* 2. Footer link hover */
+.footer-menu a{transition:color .2s ease}
+.footer-menu a:hover{color:var(--color-text-accent)}
+
+/* 3. Accessibility */
+a:focus-visible,button:focus-visible{outline:2px solid #1CF69D;outline-offset:2px;border-radius:4px}
+
+/* 4. Selection branding */
+::selection{background:rgba(28,246,157,.3);color:#fff}
+::-moz-selection{background:rgba(28,246,157,.3);color:#fff}
+
+/* 5. Fix vw overflow with zoom */
+.platform .list,.ecosystem .list{width:100%!important;max-width:100%!important}
+
+/* 6. Scrollbar styling (dark theme) */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--color-surface-primary)}
+::-webkit-scrollbar-thumb{background:var(--color-on-surface-quaternary);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--color-text-primary)}
+
+/* 7. Hide TGE section */
+a[href="/tge-2026"]{display:none!important}

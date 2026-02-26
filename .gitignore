@@ -1,0 +1,6 @@
+assets-backup/
+.vercel/
+.DS_Store
+*.zip
+.vscode/
+dist/

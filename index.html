@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solafon</title>
+    <link rel="preload" as="image" type="image/webp" href="/assets/page-main-header-kvVQ_Ae3.webp">
+    <link rel="preload" as="image" type="image/webp" href="/assets/logo-DTFv2hCq.webp">
+    <script type="module" crossorigin src="/assets/index-Du_i2SgT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DClZVaCX.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Live stats from API — instant patch via MutationObserver
+      (function(){
+        var API='https://api.solafon.com/api/stats';
+        var data=null;
+        var done=false;
+        function fmt(n){return n>=1000?Math.floor(n/1000)+'K+':n+'+';}
+        function replace(){
+          if(!data)return;
+          var root=document.getElementById('root');
+          if(!root)return;
+          var els=root.querySelectorAll('*');
+          var found=0;
+          for(var i=0;i<els.length;i++){
+            var el=els[i];
+            if(el.children.length>0)continue;
+            var t=el.textContent.trim();
+            if(t==='250K+'||t==='250\u041A+'){el.textContent=fmt(data.activeUsers);found++;}
+            else if(t==='150+'){el.textContent=data.miniApps+'+';found++;}
+            else if(t==='$2.4M'||t==='$2.4\u041C'||t==='$2,4M'){el.textContent=data.transactionVolume;found++;}
+          }
+          if(found>=3)done=true;
+        }
+        fetch(API).then(function(r){return r.json()}).then(function(d){
+          d.transactionVolume='$0';
+          data=d;
+          replace();
+        }).catch(function(){});
+        var obs=new MutationObserver(function(){if(!done)replace()});
+        obs.observe(document.getElementById('root'),{childList:true,subtree:true});
+        var push=history.pushState;
+        history.pushState=function(){push.apply(this,arguments);done=false;setTimeout(replace,300)};
+        window.addEventListener('popstate',function(){done=false;setTimeout(replace,300)});
+      })();
+
+      // Docs links + social links patcher
+      (function(){
+        var DOCS='https://docs.solafon.com/';
+        var GITHUB='https://github.com/solafon';
+        var TWITTER='https://x.com/Solafon_com';
+        function patch(){
+          var root=document.getElementById('root');
+          if(!root)return;
+          // Footer: Documentation & Get started → docs
+          root.querySelectorAll('a[href="/documentation"],a[href="/get-started"]').forEach(function(a){
+            a.href=DOCS;a.target='_blank';a.rel='noopener';
+          });
+          // GitHub → solafon org
+          root.querySelectorAll('a[href*="github.com/search"]').forEach(function(a){
+            a.href=GITHUB;
+          });
+          // X/Twitter → correct profile
+          root.querySelectorAll('a[href*="x.com/solafon_com"]').forEach(function(a){
+            a.href=TWITTER;
+          });
+        }
+        // Intercept "View Documentation" & "Start building" button clicks
+        document.addEventListener('click',function(e){
+          var btn=e.target.closest('button,[role="button"]');
+          if(!btn)return;
+          var t=btn.textContent.trim();
+          if(t==='View Documentation'||t==='Start building'){
+            e.stopPropagation();e.preventDefault();
+            window.open(DOCS,'_blank');
+          }
+        },true);
+        var obs=new MutationObserver(patch);
+        obs.observe(document.getElementById('root'),{childList:true,subtree:true});
+      })();
+    </script>
+  </body>
+</html>
